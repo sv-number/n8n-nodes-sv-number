@@ -152,8 +152,7 @@ export class SvNumber implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'SV Number',
 		name: 'svNumber',
-		// eslint-disable-next-line n8n-nodes-base/node-class-description-icon-not-svg
-		icon: 'file:svNumber.png',
+		icon: { light: 'file:svNumber.svg', dark: 'file:svNumber.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',

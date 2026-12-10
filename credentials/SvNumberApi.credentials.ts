@@ -11,7 +11,7 @@ export class SvNumberApi implements ICredentialType {
 
 	displayName = 'SV Number API';
 
-	icon = 'file:svNumberApi.png' as Icon;
+	icon: Icon = { light: 'file:svNumberApi.svg', dark: 'file:svNumberApi.dark.svg' };
 
 	documentationUrl = 'https://sms-verification-number.com/en/number-for-ai-agents/';
 
