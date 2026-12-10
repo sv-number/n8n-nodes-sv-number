@@ -32,3 +32,8 @@ jobs:
 
       - name: Run build
         run: 'npm run build'
+
+      # The official n8n scanner (the same check the Creator Portal runs). It scans the latest
+      # published npm version, so a failure here means the next release has to fix it.
+      - name: Scan published package
+        run: 'npx -y @n8n/scan-community-package n8n-nodes-sv-number'

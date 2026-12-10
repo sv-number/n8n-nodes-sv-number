@@ -2,9 +2,24 @@
 
 [n8n](https://n8n.io) community node for [SV Number](https://sms-verification-number.com): rent phone numbers and receive SMS codes in your workflows.
 
+## Features
+
+- Order a private number for a chosen service and country, with optional operator and max price.
+- Wait for the SMS code inside the workflow: the node polls until the code arrives or the timeout ends.
+- Finish, cancel or request another SMS on the same number. A cancelled activation returns the money to the balance.
+- Look up countries, operators and services with live prices and delivery statistics.
+- Works as a tool for the n8n AI Agent node.
+
+## Getting started
+
+1. Create an account on [sms-verification-number.com](https://sms-verification-number.com) and copy the API key from your profile.
+2. Install the node (see below) and add a **SV Number API** credential with that key.
+3. Add the **SV Number** node, choose Account: Get Balance and run it to check the key.
+4. Build the order, wait, finish flow from the example workflow below.
+
 ## Install
 
-In n8n open **Settings → Community Nodes → Install**, enter `n8n-nodes-sv-number` and confirm. See the [n8n guide to installing community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
+In n8n open **Settings → Community Nodes → Install**, enter `n8n-nodes-sv-number` and confirm. See the [n8n guide to installing community nodes](https://docs.n8n.io/integrations/community-nodes/installation-and-management/).
 
 Self-hosted with npm:
 
@@ -51,7 +66,7 @@ The credential test calls `getBalance`. A wrong key answers with a "The API key 
 |---|---|
 | Order Number | Order a private number for one service in one country. Optional operator and max price. Returns the activation ID and the phone number. The number is held for 20 minutes. |
 | Get Status | Retrieve the current status of an activation, and the code when it has arrived. |
-| Wait For Code | Poll the activation until the verification code arrives. Default poll interval 4 seconds (minimum 2), timeout up to 20 minutes. |
+| Wait For Code | Poll the activation until the SMS code arrives. Default poll interval 4 seconds (minimum 2), timeout up to 20 minutes. |
 | Request Another SMS | Ask for one more code on the same number. Works only after a first code has arrived. |
 | Finish | Close an activation after the code was used. Do this on every success: a forgotten activation holds money until it expires. |
 | Cancel | Cancel an activation when no code arrived. The money returns to the balance in full. If the API answers that it is too early, wait a couple of minutes and repeat. |
@@ -72,6 +87,13 @@ If no code arrives, use Cancel instead of Finish to get the money back to the ba
 ## API
 
 The node talks to the plain-text marker API at `https://sms-verification-number.com/stubs/handler_api`. Details for agents and automation: https://sms-verification-number.com/en/number-for-ai-agents/
+
+## Resources
+
+- [SV Number for AI agents and automation](https://sms-verification-number.com/en/number-for-ai-agents/)
+- [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/installation-and-management/)
+- [n8n community forum](https://community.n8n.io/)
+- Issues and questions: [GitHub issues](https://github.com/sv-number/n8n-nodes-sv-number/issues)
 
 ## License
 

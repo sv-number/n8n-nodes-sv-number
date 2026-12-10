@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-sv-number",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n community node for SV Number (sms-verification-number.com): rent phone numbers and receive SMS codes",
   "license": "MIT",
   "homepage": "https://sms-verification-number.com/en/number-for-ai-agents/",

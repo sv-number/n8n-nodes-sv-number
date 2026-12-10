@@ -157,7 +157,7 @@ export class SvNumber implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Phone numbers for SMS verification from sms-verification-number.com',
+		description: 'Rent phone numbers and receive SMS codes from sms-verification-number.com',
 		defaults: {
 			name: 'SV Number',
 		},
@@ -304,7 +304,7 @@ export class SvNumber implements INodeType {
 					{
 						name: 'Wait For Code',
 						value: 'waitForCode',
-						description: 'Poll the activation until the verification code arrives',
+						description: 'Poll the activation until the SMS code arrives',
 						action: 'Wait for code',
 					},
 				],
