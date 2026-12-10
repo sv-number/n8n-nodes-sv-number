@@ -47,6 +47,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Build and lint
+        run: |
+          npm run build
+          npm run lint
+
       - name: Publish
         # npm >= 11.5.1 publishes with trusted publishing (OIDC) automatically
         # when no auth token is configured and provenance is requested.
@@ -55,6 +60,9 @@ jobs:
           npm install -g npm@12.2.3
           npm publish --provenance --access public
         env:
+          # prepublishOnly (n8n-node prerelease) blocks a bare npm publish unless RELEASE_MODE is set;
+          # the build and lint above do what `npm run release` would, without its git tagging.
+          RELEASE_MODE: 'true'
           # Only the very first release uses a short-lived granular token (npm cannot bind a trusted
           # publisher to a package that does not exist yet). After it, the secret is deleted and OIDC
           # trusted publishing takes over: an empty value makes npm use OIDC.
