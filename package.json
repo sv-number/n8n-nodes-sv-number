@@ -1,0 +1,51 @@
+{
+  "name": "n8n-nodes-sv-number",
+  "version": "0.1.0",
+  "description": "n8n community node for SV Number (sms-verification-number.com): phone numbers for SMS verification",
+  "license": "MIT",
+  "homepage": "https://sms-verification-number.com/en/number-for-ai-agents/",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "author": {
+    "name": "SV Number",
+    "email": "299902966+sv-number@users.noreply.github.com",
+    "url": "https://sms-verification-number.com"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/SvNumberApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/SvNumber/SvNumber.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "*",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sv-number/n8n-nodes-sv-number.git"
+  }
+}

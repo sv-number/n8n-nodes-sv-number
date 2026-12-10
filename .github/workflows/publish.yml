@@ -1,0 +1,58 @@
+# Publishes this n8n community node package to npm on every version tag push.
+#
+# n8n requires all community nodes to be published via GitHub Actions with npm
+# provenance statements. This workflow satisfies that requirement. Provenance
+# lets anyone cryptographically verify that a package was built by this exact
+# workflow, from this exact repository and commit.
+#
+# One-time setup (OIDC Trusted Publishing, no long-lived secrets):
+#   1. Log in to npmjs.com and open the package settings.
+#   2. Under "Publish access" > "Trusted Publishers", click "Add a publisher".
+#   3. Select GitHub Actions and fill in:
+#        Repository owner: <your-github-username-or-org>
+#        Repository name:  <your-repo-name>
+#        Workflow name:    publish.yml
+#   4. No NPM_TOKEN secret is needed. GitHub's OIDC token is exchanged with
+#      npm on the fly.
+
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Required to mint an OIDC token for npm trusted publishing and
+      # provenance attestation.
+      id-token: write
+      # Scoped down from the default (write) for least-privilege publishing.
+      contents: read
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish
+        # npm >= 11.5.1 publishes with trusted publishing (OIDC) automatically
+        # when no auth token is configured and provenance is requested.
+        # npm pinned: npm@latest would be a mutable build tool in a job that can publish.
+        run: |
+          npm install -g npm@12.2.3
+          npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ''
