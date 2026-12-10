@@ -1,11 +1,15 @@
 {
   "name": "n8n-nodes-sv-number",
-  "version": "0.1.0",
-  "description": "n8n community node for SV Number (sms-verification-number.com): phone numbers for SMS verification",
+  "version": "0.1.1",
+  "description": "n8n community node for SV Number (sms-verification-number.com): rent phone numbers and receive SMS codes",
   "license": "MIT",
   "homepage": "https://sms-verification-number.com/en/number-for-ai-agents/",
   "keywords": [
-    "n8n-community-node-package"
+    "n8n-community-node-package",
+    "receive-sms",
+    "temp-number",
+    "otp",
+    "phone-number"
   ],
   "author": {
     "name": "SV Number",

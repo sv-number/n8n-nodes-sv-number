@@ -1,18 +1,16 @@
 # n8n-nodes-sv-number
 
-[n8n](https://n8n.io) community node for [SV Number](https://sms-verification-number.com): rent phone numbers for SMS verification and receive verification codes in your workflows.
-
-This package is not published to npm. It is meant to be installed from a local directory or used as a starting point for your own fork.
+[n8n](https://n8n.io) community node for [SV Number](https://sms-verification-number.com): rent phone numbers and receive SMS codes in your workflows.
 
 ## Install
 
-In your n8n instance, add the package directory to your custom nodes path or install it into the `.n8n/custom` folder of your n8n home:
+In n8n open **Settings → Community Nodes → Install**, enter `n8n-nodes-sv-number` and confirm. See the [n8n guide to installing community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
+
+Self-hosted with npm:
 
 ```sh
-mkdir -p ~/.n8n/custom
-cd ~/.n8n/custom
-npm init -y
-npm install /path/to/n8n-nodes-sv-number
+cd ~/.n8n/nodes
+npm install n8n-nodes-sv-number
 ```
 
 Then restart n8n. The "SV Number" node appears in the nodes panel.
