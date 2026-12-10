@@ -55,4 +55,7 @@ jobs:
           npm install -g npm@12.2.3
           npm publish --provenance --access public
         env:
-          NODE_AUTH_TOKEN: ''
+          # Only the very first release uses a short-lived granular token (npm cannot bind a trusted
+          # publisher to a package that does not exist yet). After it, the secret is deleted and OIDC
+          # trusted publishing takes over: an empty value makes npm use OIDC.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_FIRST_PUBLISH_TOKEN }}
