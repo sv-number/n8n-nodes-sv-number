@@ -90,6 +90,7 @@ The node talks to the plain-text marker API at `https://sms-verification-number.
 
 ## Resources
 
+- [API for receiving SMS codes](https://sms-verification-number.com/en/api-sms-activate/)
 - [SV Number for AI agents and automation](https://sms-verification-number.com/en/number-for-ai-agents/)
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/installation-and-management/)
 - [n8n community forum](https://community.n8n.io/)
